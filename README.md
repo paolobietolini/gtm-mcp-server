@@ -17,6 +17,14 @@
 > background. Thanks to everyone who used it!
 
 ---
+> [!NOTE]
+> **This project is in maintenance mode.** It is feature-complete and will not
+> get new features. Only security fixes will be merged. If you want an actively
+> maintained GTM MCP server, or a hosted endpoint with no setup, use
+> [stape-io/google-tag-manager-mcp-server](https://github.com/stape-io/google-tag-manager-mcp-server).
+> See [Alternatives](#alternatives).
+
+---
 GTM MCP Server connects MCP clients to the Google Tag Manager API. It can
 inspect containers, create and update workspace entities, create versions, and
 publish a selected version after explicit confirmation.
@@ -43,7 +51,7 @@ their own Google identity and GTM permissions) or with a Google service account
 - [Configuration reference](#configuration-reference)
 - [Releases](#releases)
 - [Development](#development)
-- [Comparison with stape-io](#comparison-with-stape-io)
+- [Alternatives](#alternatives)
 
 ## Project status
 
@@ -56,6 +64,7 @@ their own Google identity and GTM permissions) or with a Google service account
 | MCP prompts | 6 prompts |
 | Official GTM API coverage | 101 of 106 methods |
 | Hosted endpoint | None. `mcp.gtmeditor.com` was shut down on 20–21 November 2026 |
+| Maintenance | Feature-complete. Security fixes only |
 
 The project implements 101 methods from Google's 106-method GTM v2 discovery
 surface. The five `accounts.user_permissions` methods are intentionally
@@ -1425,60 +1434,17 @@ authentication internals, token persistence, and security invariants.
 For a deep dive into the Google Tag Manager MCP server, read the
 [Deep Wiki](https://deepwiki.com/paolobietolini/gtm-mcp-server).
 
-## Comparison with stape-io
+## Alternatives
 
-People often ask how this server differs from
-[stape-io/google-tag-manager-mcp-server](https://github.com/stape-io/google-tag-manager-mcp-server).
-Both projects connect an MCP client to the same GTM API, and both are good
-choices. This section gives the facts so that you can select the server that
-agrees with your conditions. It does not say that one is better than the other.
+[stape-io/google-tag-manager-mcp-server](https://github.com/stape-io/google-tag-manager-mcp-server)
+is the actively maintained alternative. It covers the same GTM API, has a free
+hosted endpoint with Google sign-in, and a local `npx` mode for your own
+credentials. Use it if you do not want to self-host, or if you want new
+features.
 
-The data is correct on 29 November 2026.
-
-| Item | This server | stape-io |
-|---|---|---|
-| Language and distribution | Go: one binary or a Docker image | TypeScript: npm packages and a Cloudflare Worker |
-| Hosted endpoint | None (shut down in November 2026) | Yes, free, with Google sign-in in the browser |
-| Local operation | Self-hosted HTTP server, stdio, or `gtm-cli` | `npx` CLI on stdio |
-| Local credentials | Service account (stdio, CLI); OAuth or service account (HTTP) | Service account key, refresh token, or access token |
-| Tool design | One tool for each operation (`create_tag`, `list_tags`, ...) | One tool for each resource, with an `action` parameter (`gtm_tag` with `action: "create"`) |
-| Number of tools | 64 by default, 94 with `GTM_TOOL_GROUPS=all`, plus 2 utility tools | 20 |
-| Tool selection | Yes, with [tool groups](#tool-groups) | No, all tools are always registered |
-| User permissions | Not supplied, by design | Supplied |
-| Rules and workflows | 8 MCP resources, 6 MCP prompts, 7 [skills](#skills) | A `gtm_guide` tool that returns markdown guides, and 1 skill |
-| Confirmation before delete and publish | Required parameter, `confirm: true` | No parameter; the `gtm_guide` text tells the model to ask the user before it publishes |
-| Command-line tool for shells and agents | Yes, [`gtm-cli`](#command-line-interface) | The npm package is an MCP server, not a shell CLI |
-| License | BSD-3-Clause | Apache-2.0 |
-
-### Effects of the tool design
-
-All MCP servers send their tool list to the model before the first call. More
-tools use more of the context of the model. Some clients also limit the number
-of tools or the length of the server name plus the tool name.
-
-- **One tool for each operation (this server).** Each schema is for one
-  operation only, so the parameters that the operation needs are mandatory and
-  the model gets less freedom to send a wrong combination. The list is longer.
-  Use `GTM_TOOL_GROUPS` to remove the families that you do not use.
-- **One tool for each resource (stape-io).** The list is shorter, but one
-  schema must serve up to eleven actions. Thus most parameters are optional,
-  and the server examines them when it receives the request.
-
-### Both servers have
-
-Accounts, containers, workspaces, tags, triggers, variables, built-in
-variables, folders, clients, transformations, templates (with import from the
-Community Template Gallery), zones, environments, destinations, Google tag
-configurations, versions, version headers, workspace bulk update, sync,
-quick preview, and conflict resolution.
-
-### Summary
-
-- If you want a hosted endpoint with no setup, or an MCP client to manage GTM
-  user permissions, examine the stape-io server.
-- If you want to self-host, to select which tools the model sees, to get
-  confirmation before destructive actions, or to use MCP resources, prompts,
-  skills and a shell CLI, examine this server.
+This server stays available for people who want to self-host a Go binary, to
+select the tools the model sees with [tool groups](#tool-groups), or to require
+`confirm: true` before delete and publish operations.
 
 ## Additional context
 
