@@ -17,6 +17,14 @@
 > background. Thanks to everyone who used it!
 
 ---
+> [!NOTE]
+> **This project is in maintenance mode.** It is feature-complete and will not
+> get new features. Only security fixes will be merged. If you want an actively
+> maintained GTM MCP server, or a hosted endpoint with no setup, use
+> [stape-io/google-tag-manager-mcp-server](https://github.com/stape-io/google-tag-manager-mcp-server).
+> See [Alternatives](#alternatives).
+
+---
 GTM MCP Server connects MCP clients to the Google Tag Manager API. It can
 inspect containers, create and update workspace entities, create versions, and
 publish a selected version after explicit confirmation.
@@ -43,6 +51,7 @@ their own Google identity and GTM permissions) or with a Google service account
 - [Configuration reference](#configuration-reference)
 - [Releases](#releases)
 - [Development](#development)
+- [Alternatives](#alternatives)
 
 ## Project status
 
@@ -55,6 +64,7 @@ their own Google identity and GTM permissions) or with a Google service account
 | MCP prompts | 6 prompts |
 | Official GTM API coverage | 101 of 106 methods |
 | Hosted endpoint | None. `mcp.gtmeditor.com` was shut down on 20–21 November 2026 |
+| Maintenance | Feature-complete. Security fixes only |
 
 The project implements 101 methods from Google's 106-method GTM v2 discovery
 surface. The five `accounts.user_permissions` methods are intentionally
@@ -1455,6 +1465,18 @@ authentication internals, token persistence, and security invariants.
 
 For a deep dive into the Google Tag Manager MCP server, read the
 [Deep Wiki](https://deepwiki.com/paolobietolini/gtm-mcp-server).
+
+## Alternatives
+
+[stape-io/google-tag-manager-mcp-server](https://github.com/stape-io/google-tag-manager-mcp-server)
+is the actively maintained alternative. It covers the same GTM API, has a free
+hosted endpoint with Google sign-in, and a local `npx` mode for your own
+credentials. Use it if you do not want to self-host, or if you want new
+features.
+
+This server stays available for people who want to self-host a Go binary, to
+select the tools the model sees with [tool groups](#tool-groups), or to require
+`confirm: true` before delete and publish operations.
 
 ## Additional context
 
