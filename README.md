@@ -18,8 +18,8 @@
 
 ---
 > [!NOTE]
-> **This project is in maintenance mode.** It is feature-complete and will not
-> get new features. Only security fixes will be merged. If you want an actively
+> **This project has been archived.** It is feature-complete and will not
+> get new features. If you want an actively
 > maintained GTM MCP server, or a hosted endpoint with no setup, use
 > [stape-io/google-tag-manager-mcp-server](https://github.com/stape-io/google-tag-manager-mcp-server).
 > See [Alternatives](#alternatives).
